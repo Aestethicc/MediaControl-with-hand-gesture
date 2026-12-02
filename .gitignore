@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Project artifacts
+dataset/*.csv
+*.joblib
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Distribution
+dist/
