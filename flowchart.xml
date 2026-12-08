@@ -1,0 +1,229 @@
+<mxfile host="app.diagrams.net" modified="2026-12-08T06:00:00.000Z" agent="Gemini" version="24.7.17" type="device">
+  <diagram id="gesturemedia-flowchart" name="Diagram Alir GestureMedia">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <mxCell id="lane-train" value="JALUR PELATIHAN MODEL (OFFLINE)" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontStyle=1;fontSize=13;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="380" height="820" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-start" value="Mulai Pelatihan&#xa;(collect_gestures.py)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="lane-train">
+          <mxGeometry x="105" y="55" width="170" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-1" value="Rekam Sampel Gestur via Webcam&#xa;(1.200 sampel: 4 kelas x 300)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane-train">
+          <mxGeometry x="65" y="140" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-2" value="Deteksi Tangan &amp; Ekstraksi 21 Landmark&#xa;(MediaPipe Hands)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-train">
+          <mxGeometry x="70" y="230" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-3" value="Normalisasi Koordinat Relatif Pergelangan&#xa;Menjadi 63 Fitur Numerik [-1, 1]&#xa;(Simpan ke dataset/gestures.csv)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-train">
+          <mxGeometry x="65" y="315" width="250" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-4" value="Pembagian Data Acak Berstrata (80:20)&#xa;960 Data Latih &amp; 240 Data Uji (state=42)&#xa;(train_model.py)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-train">
+          <mxGeometry x="65" y="410" width="250" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-5" value="Pelatihan Random Forest Classifier&#xa;(200 Pohon, Gini, max_features=sqrt)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" vertex="1" parent="lane-train">
+          <mxGeometry x="65" y="505" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-6" value="Evaluasi Model pada Data Uji&#xa;(Matriks Konfusi, Akurasi, Presisi, Recall, F1)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-train">
+          <mxGeometry x="65" y="595" width="250" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-7" value="Simpan Model Terlatih&#xa;(gesture_model.joblib)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="lane-train">
+          <mxGeometry x="105" y="685" width="170" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t-end" value="Selesai Pelatihan" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="lane-train">
+          <mxGeometry x="120" y="770" width="140" height="40" as="geometry" />
+        </mxCell>
+
+        <mxCell id="te-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-start" target="t-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-1" target="t-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-2" target="t-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-3" target="t-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-4" target="t-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-5" target="t-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-6" target="t-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="te-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-train" source="t-7" target="t-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lane-infer" value="JALUR INFERENSI &amp; KONTROL MEDIA REAL-TIME (live_control.py)" style="swimlane;whiteSpace=wrap;html=1;startSize=35;fillColor=#f5f5f5;fontColor=#333333;strokeColor=#666666;fontStyle=1;fontSize=13;rounded=1;" vertex="1" parent="1">
+          <mxGeometry x="480" y="40" width="640" height="1120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-start" value="Mulai Aplikasi Kontrol&#xa;(Muat Model &amp; Buka Webcam)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="lane-infer">
+          <mxGeometry x="180" y="55" width="210" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-1" value="Tangkap Bingkai Video (Frame) dari Webcam" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="lane-infer">
+          <mxGeometry x="150" y="140" width="270" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-2" value="Deteksi Tangan dengan MediaPipe Hands" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-infer">
+          <mxGeometry x="165" y="215" width="240" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-dec1" value="Tangan&#xa;Terdeteksi?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane-infer">
+          <mxGeometry x="220" y="285" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-3" value="Ekstrak 21 Landmark &amp; Normalisasi&#xa;Menjadi 63 Fitur [-1, 1]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-infer">
+          <mxGeometry x="165" y="395" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-4" value="Hitung Probabilitas 4 Kelas&#xa;dengan Model Random Forest" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;" vertex="1" parent="lane-infer">
+          <mxGeometry x="165" y="475" width="240" height="55" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-dec2" value="Probabilitas&#xa;&gt;= 0,80?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane-infer">
+          <mxGeometry x="220" y="555" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-dec3" value="Kelas Prediksi&#xa;== idle?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane-infer">
+          <mxGeometry x="220" y="665" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-5" value="Masukkan Prediksi ke Jendela Voting&#xa;(5 Bingkai Terakhir)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#666666;" vertex="1" parent="lane-infer">
+          <mxGeometry x="165" y="775" width="240" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-dec4" value="Kelas Sama &gt;= 4&#xa;dari 5 Bingkai?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane-infer">
+          <mxGeometry x="215" y="850" width="140" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-dec5" value="Jeda Cooldown&#xa;&gt;= 1,2 Detik?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="lane-infer">
+          <mxGeometry x="215" y="960" width="140" height="85" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-6" value="Kirim Perintah Kontrol Media Lokal&#xa;(play_pause / next_track / prev_track)" style="shape=parallelogram;perimeter=parallelogramPerimeter;whiteSpace=wrap;html=1;fixedSize=1;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" vertex="1" parent="lane-infer">
+          <mxGeometry x="145" y="1065" width="280" height="45" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-stop-check" value="Pengguna Keluar&#xa;(Tombol Q)?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="lane-infer">
+          <mxGeometry x="470" y="125" width="130" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="i-end" value="Selesai &amp; Tutup Kamera" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="lane-infer">
+          <mxGeometry x="460" y="40" width="150" height="50" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ie-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-start" target="i-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-1" target="i-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-2" target="i-dec1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-4" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-dec1" target="i-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-3" target="i-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-4" target="i-dec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-7" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-dec2" target="i-dec3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-8" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-dec3" target="i-5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="lane-infer" source="i-5" target="i-dec4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-10" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-dec4" target="i-dec5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-11" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-dec5" target="i-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ie-no1" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-dec1" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="325" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ie-no2" value="Tidak (Tolak)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-dec2" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="595" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ie-yes3" value="Ya (Abaikan)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-dec3" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="705" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ie-no4" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-dec4" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="893" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ie-no5" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-dec5" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="1003" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ie-loop" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-6" target="i-stop-check">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="535" y="1088" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="ie-cont" value="Tidak (Lanjut)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="lane-infer" source="i-stop-check" target="i-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ie-exit" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;fontStyle=1;" edge="1" parent="lane-infer" source="i-stop-check" target="i-end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cross-model" value="Memuat Model&#xa;(gesture_model.joblib)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;strokeWidth=2;strokeColor=#9673a6;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="t-7" target="i-4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="758" />
+              <mxPoint x="450" y="543" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
